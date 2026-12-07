@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Full Body Treino</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#f5f5f5;font-family:Arial,sans-serif;padding:18px}
+h1{color:#8bd5a5;font-size:26px}
+h2{font-size:20px}
+button,select,input{font-size:16px;border-radius:9px;padding:12px;border:1px solid #46536a}
+button{background:#26965e;color:white;font-weight:bold;border:0;cursor:pointer}
+select,input{background:#202d40;color:white;width:100%}
+.tabs{display:flex;gap:8px;margin:18px 0}
+.tabs button{flex:1;background:#344258}
+.tabs button.active{background:#26965e}
+.card{background:#1d293b;padding:14px;border-radius:12px;margin:12px 0}
+.exercise{border-bottom:1px solid #405069;padding:12px 0}
+.exercise:last-child{border:0}
+.exercise strong{display:block;margin-bottom:8px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+small{color:#aab8ca}
+.full{width:100%;margin-top:14px}
+#history p{border-bottom:1px solid #405069;padding:10px 0}
+</style>
+</head>
+<body>
+<h1>💪 FULL BODY TREINO</h1>
+<p>Regista os teus treinos e acompanha a evolução.</p>
+
+<div class="tabs">
+<button id="day1" class="active" onclick="changeDay(1)">DIA 1</button>
+<button id="day2" onclick="changeDay(2)">DIA 2</button>
+</div>
+
+<div class="card">
+<label>Data do treino</label>
+<input type="date" id="date">
+</div>
+
+<div id="workout"></div>
+
+<button class="full" onclick="saveWorkout()">GUARDAR TREINO</button>
+
+<div class="card">
+<h2>📊 Histórico e evolução</h2>
+<div id="history">Ainda não existem treinos guardados.</div>
+</div>
+
+<script>
+const exercises={
+1:[
+["Agachamento com barra",5],
+["Supino plano com barra",5],
+["Remada curvada com barra",5],
+["Peso morto romeno com barra",5],
+["Desenvolvimento militar",4],
+["Curl bíceps com barra",4],
+["Tríceps testa",4],
+["Abdominais",4]
+],
+2:[
+["Leg press",5],
+["Chest press",5],
+["Puxada alta",5],
+["Flexora sentada",5],
+["Peck deck inverso",4],
+["Curl bíceps máquina",4],
+["Tríceps na polia",4],
+["Abdominal máquina",4]
+]
+};
+
+let day=1;
+let records=JSON.parse(localStorage.getItem("treinos")||"[]");
+
+document.getElementById("date").value=
+new Date().toISOString().slice(0,10);
+
+function changeDay(n){
+day=n;
+document.getElementById("day1").classList.toggle("active",n===1);
+document.getElementById("day2").classList.toggle("active",n===2);
+render();
+}
+
+function render(){
+let html="";
+exercises[day].forEach((e,i)=>{
+let previous=records.filter(r=>r.day===day)
+.map(r=>r.items[i]?.weight).filter(v=>v!==undefined);
+let last=previous.length?previous[previous.length-1]:"";
+html+=`
+<div class="card exercise">
+<strong>${i+1}. ${e[0]}</strong>
+<small>${e[1]} séries × 20 repetições</small>
+<div class="fields">
+<div>
+<label>Peso (kg)</label>
+<input type="number" min="0" step="0.5"
+id="weight${i}" placeholder="Ex: 20" value="${last}">
+</div>
+<div>
+<label>Reps realizadas</label>
+<input type="number" min="0" id="reps${i}"
+value="20">
+</div>
+</div>
+</div>`;
+});
+document.getElementById("workout").innerHTML=html;
+}
+
+function saveWorkout(){
+let items=exercises[day].map((e,i)=>({
+name:e[0],
+sets:e[1],
+weight:document.getElementById("weight"+i).value,
+reps:document.getElementById("reps"+i).value
+}));
+let record={
+day:day,
+date:document.getElementById("date").value,
+items:items
+};
+records.push(record);
+localStorage.setItem("treinos",JSON.stringify(records));
+alert("Treino guardado com sucesso!");
+showHistory();
+}
+
+function showHistory(){
+let html="";
+records.slice().reverse().forEach(r=>{
+html+=`<p><strong>${r.date} — Dia ${r.day}</strong><br>`;
+r.items.forEach(e=>{
+html+=`${e.name}: ${e.weight||0} kg | ${e.reps} reps<br>`;
+});
+html+="</p>";
+});
+document.getElementById("history").innerHTML=
+html||"Ainda não existem treinos guardados.";
+}
+
+render();
+showHistory();
+</script>
+</body>
+</html>
