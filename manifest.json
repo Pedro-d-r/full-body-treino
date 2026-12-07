@@ -1,0 +1,10 @@
+{
+  "name": "Full Body Treino",
+  "short_name": "Full Body",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101827",
+  "theme_color": "#101827",
+  "orientation": "portrait"
+}
