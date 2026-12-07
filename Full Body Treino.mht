@@ -1,0 +1,208 @@
+From: <Saved by Blink>
+Snapshot-Content-Location: https://pedro-d-r.github.io/full-body-treino/?utm_source=chatgpt.com
+Subject: Full Body Treino
+Date: Mon, 07 Dec 2026 17:55:44 GMT
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----MultipartBoundary--XkQVvRf9Pjj099z9OG7rcPCVVMoKe01gPpJo17WQox----"
+
+
+------MultipartBoundary--XkQVvRf9Pjj099z9OG7rcPCVVMoKe01gPpJo17WQox----
+Content-Type: text/html
+Content-ID: <frame-D9112AE2E091ABBE8F747C341A944F7A@mhtml.blink>
+Content-Transfer-Encoding: binary
+Content-Location: https://pedro-d-r.github.io/full-body-treino/?utm_source=chatgpt.com
+
+<!DOCTYPE html><html lang="pt"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><link rel="stylesheet" type="text/css" href="cid:css-ad5b350c-d430-455f-8517-08bb2ea8e67b@mhtml.blink" />
+<link rel="manifest" href="https://pedro-d-r.github.io/full-body-treino/manifest.json">
+<meta name="theme-color" content="#101827">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Full Body Treino</title>
+
+</head>
+<body>
+<h1>💪 FULL BODY TREINO</h1>
+<p>Regista os teus treinos e acompanha a evolução.</p>
+
+<div class="tabs">
+<button id="day1" class="active">DIA 1</button>
+<button id="day2">DIA 2</button>
+</div>
+
+<div class="card">
+<label>Data do treino</label>
+<input type="date" id="date">
+</div>
+
+<div id="workout">
+<div class="card exercise">
+<strong>1. Agachamento com barra</strong>
+<small>5 séries × 20 repetições</small>
+<div class="fields">
+<div>
+<label>Peso (kg)</label>
+<input type="number" min="0" step="0.5" id="weight0" placeholder="Ex: 20" value="">
+</div>
+<div>
+<label>Reps realizadas</label>
+<input type="number" min="0" id="reps0" value="20">
+</div>
+</div>
+</div>
+<div class="card exercise">
+<strong>2. Supino plano com barra</strong>
+<small>5 séries × 20 repetições</small>
+<div class="fields">
+<div>
+<label>Peso (kg)</label>
+<input type="number" min="0" step="0.5" id="weight1" placeholder="Ex: 20" value="">
+</div>
+<div>
+<label>Reps realizadas</label>
+<input type="number" min="0" id="reps1" value="20">
+</div>
+</div>
+</div>
+<div class="card exercise">
+<strong>3. Remada curvada com barra</strong>
+<small>5 séries × 20 repetições</small>
+<div class="fields">
+<div>
+<label>Peso (kg)</label>
+<input type="number" min="0" step="0.5" id="weight2" placeholder="Ex: 20" value="">
+</div>
+<div>
+<label>Reps realizadas</label>
+<input type="number" min="0" id="reps2" value="20">
+</div>
+</div>
+</div>
+<div class="card exercise">
+<strong>4. Peso morto romeno com barra</strong>
+<small>5 séries × 20 repetições</small>
+<div class="fields">
+<div>
+<label>Peso (kg)</label>
+<input type="number" min="0" step="0.5" id="weight3" placeholder="Ex: 20" value="">
+</div>
+<div>
+<label>Reps realizadas</label>
+<input type="number" min="0" id="reps3" value="20">
+</div>
+</div>
+</div>
+<div class="card exercise">
+<strong>5. Desenvolvimento militar</strong>
+<small>4 séries × 20 repetições</small>
+<div class="fields">
+<div>
+<label>Peso (kg)</label>
+<input type="number" min="0" step="0.5" id="weight4" placeholder="Ex: 20" value="">
+</div>
+<div>
+<label>Reps realizadas</label>
+<input type="number" min="0" id="reps4" value="20">
+</div>
+</div>
+</div>
+<div class="card exercise">
+<strong>6. Curl bíceps com barra</strong>
+<small>4 séries × 20 repetições</small>
+<div class="fields">
+<div>
+<label>Peso (kg)</label>
+<input type="number" min="0" step="0.5" id="weight5" placeholder="Ex: 20" value="">
+</div>
+<div>
+<label>Reps realizadas</label>
+<input type="number" min="0" id="reps5" value="20">
+</div>
+</div>
+</div>
+<div class="card exercise">
+<strong>7. Tríceps testa</strong>
+<small>4 séries × 20 repetições</small>
+<div class="fields">
+<div>
+<label>Peso (kg)</label>
+<input type="number" min="0" step="0.5" id="weight6" placeholder="Ex: 20" value="">
+</div>
+<div>
+<label>Reps realizadas</label>
+<input type="number" min="0" id="reps6" value="20">
+</div>
+</div>
+</div>
+<div class="card exercise">
+<strong>8. Abdominais</strong>
+<small>4 séries × 20 repetições</small>
+<div class="fields">
+<div>
+<label>Peso (kg)</label>
+<input type="number" min="0" step="0.5" id="weight7" placeholder="Ex: 20" value="">
+</div>
+<div>
+<label>Reps realizadas</label>
+<input type="number" min="0" id="reps7" value="20">
+</div>
+</div>
+</div></div>
+
+<button class="full">GUARDAR TREINO</button>
+
+<div class="card">
+<h2>📊 Histórico e evolução</h2>
+<div id="history">Ainda não existem treinos guardados.</div>
+</div>
+
+
+
+
+
+</body></html>
+------MultipartBoundary--XkQVvRf9Pjj099z9OG7rcPCVVMoKe01gPpJo17WQox----
+Content-Type: text/css
+Content-Transfer-Encoding: binary
+Content-Location: cid:css-ad5b350c-d430-455f-8517-08bb2ea8e67b@mhtml.blink
+
+@charset "utf-8";
+
+* { box-sizing: border-box; }
+
+body { margin: 0px; background: rgb(16, 24, 39); color: rgb(245, 245, 245); font-family: Arial, sans-serif; padding: 18px; }
+
+h1 { color: rgb(139, 213, 165); font-size: 26px; }
+
+h2 { font-size: 20px; }
+
+button, select, input { font-size: 16px; border-radius: 9px; padding: 12px; border: 1px solid rgb(70, 83, 106); }
+
+button { background: rgb(38, 150, 94); color: white; font-weight: bold; border: 0px; cursor: pointer; }
+
+select, input { background: rgb(32, 45, 64); color: white; width: 100%; }
+
+.tabs { display: flex; gap: 8px; margin: 18px 0px; }
+
+.tabs button { flex: 1 1 0%; background: rgb(52, 66, 88); }
+
+.tabs button.active { background: rgb(38, 150, 94); }
+
+.card { background: rgb(29, 41, 59); padding: 14px; border-radius: 12px; margin: 12px 0px; }
+
+.exercise { border-bottom: 1px solid rgb(64, 80, 105); padding: 12px 0px; }
+
+.exercise:last-child { border: 0px; }
+
+.exercise strong { display: block; margin-bottom: 8px; }
+
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+small { color: rgb(170, 184, 202); }
+
+.full { width: 100%; margin-top: 14px; }
+
+#history p { border-bottom: 1px solid rgb(64, 80, 105); padding: 10px 0px; }
+------MultipartBoundary--XkQVvRf9Pjj099z9OG7rcPCVVMoKe01gPpJo17WQox------
