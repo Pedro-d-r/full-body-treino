@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<link rel="manifest" href="./manifest.json">
+<title>Full Body Treino</title>
+<style>
+:root{color-scheme:dark;--bg:#101827;--panel:#1b2738;--panel2:#243348;--txt:#f4f7fb;--muted:#aab8ca;--accent:#56c2a5;--line:#34445a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px system-ui,Arial,sans-serif;padding:16px;max-width:760px;margin:auto}
+h1{font-size:25px;margin:8px 0 4px}h2{font-size:19px;margin:20px 0 10px}.muted{color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+label{display:block;color:var(--muted);font-size:13px;margin:8px 0 5px}
+select,input,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:11px;background:var(--panel2);color:var(--txt);width:100%}
+button{background:var(--accent);color:#08251e;font-weight:700;border:0;margin:6px 0;cursor:pointer}
+button.secondary{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+button.danger{background:#a94343;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.exercise{border-top:1px solid var(--line);padding:12px 0}.exercise:first-child{border-top:0}
+.setrow{display:grid;grid-template-columns:42px 1fr 1fr;gap:8px;align-items:center;margin:7px 0}
+.setrow span{color:var(--muted);font-size:13px}.setrow input{min-width:0;padding:9px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+nav button{font-size:14px;padding:10px 4px}
+.record{padding:10px 0;border-top:1px solid var(--line)}
+small{color:var(--muted)}.hidden{display:none!important}
+</style>
+</head>
+<body>
+<h1>Full Body Treino</h1><div class="muted">Registo de musculação</div>
+<nav>
+<button onclick="showTab('treino')">Treino</button>
+<button class="secondary" onclick="showTab('historico')">Histórico</button>
+<button class="secondary" onclick="showTab('backup')">Cópia de segurança</button>
+</nav>
+<section id="treino">
+<div class="panel">
+<label for="day">Dia de treino</label>
+<select id="day" onchange="rememberChoices();renderExercises()">
+<option value="1">Dia 1 – Full Body (barra livre)</option>
+<option value="2">Dia 2 – Full Body (máquinas)</option>
+<option value="3">Dia 3 – Upper Body</option>
+<option value="4">Dia 4 – Pernas e Abs</option>
+</select>
+<label for="mode">Tipo de treino</label>
+<select id="mode" onchange="rememberChoices();renderExercises()">
+<option value="resistencia">Resistência – 20 repetições</option>
+<option value="hipertrofia">Hipertrofia – 12, 10, 8, 6</option>
+<option value="forca">Força – 6, 5, 4, 4</option>
+</select>
+<label for="restSeconds">Descanso entre séries (segundos)</label>
+<input id="restSeconds" type="number" min="5" max="3600" value="90">
+<div class="grid"><button class="secondary" onclick="startRest()">Iniciar descanso</button><button class="secondary" onclick="stopRest()">Parar descanso</button></div>
+<div id="timer" class="muted">Temporizador pronto</div>
+</div>
+<div class="panel">
+<label for="duration">Duração do treino (minutos)</label><input id="duration" type="number" min="0" placeholder="Ex.: 60">
+<div id="exercises"></div>
+<button onclick="saveWorkout(false)">Guardar treino</button>
+<button class="secondary" onclick="saveWorkout(true)">Concluir treino</button>
+<div id="summary" class="muted"></div>
+</div>
+</section>
+<section id="historico" class="hidden"><div class="panel"><h2>Histórico de treinos</h2><div id="records"></div></div></section>
+<section id="backup" class="hidden"><div class="panel"><h2>Cópia de segurança</h2><p class="muted">Exporta os teus registos para um ficheiro. Podes importá-lo mais tarde para recuperar os dados.</p><button onclick="exportBackup()">Exportar cópia</button><label for="backupFile">Importar cópia</label><input id="backupFile" type="file" accept="application/json" onchange="importBackup(event)"></div></section>
+<script>
+const plans={
+1:[["Agachamento com barra",5],["Supino plano com barra",5],["Remada curvada com barra",5],["Peso morto romeno com barra",5],["Desenvolvimento militar",4],["Curl bíceps com barra",4],["Tríceps testa",4],["Abdominais",4]],
+2:[["Leg press",5],["Chest press",5],["Puxada alta",5],["Flexora sentada",5],["Peck deck inverso",4],["Curl bíceps máquina",4],["Tríceps na polia",4],["Abdominal máquina",4]],
+3:[["Supino inclinado com halteres",4],["Puxada alta",4],["Remada baixa",4],["Desenvolvimento de ombros com barra",3],["Elevação lateral com halteres",3],["Curl bíceps com barra",3],["Tríceps na polia",3],["Peck deck",3]],
+4:[["Agachamento com barra",4],["Leg press",4],["Peso morto romeno com halteres",3],["Flexora sentada",3],["Extensora",3],["Abdominal na polia",3],["Elevação de joelhos",3],["Prancha abdominal",3]]
+};
+let editingId=null,restInterval=null,remaining=0;
+function getRecords(){try{return JSON.parse(localStorage.getItem("treinos")||"[]")}catch(e){return []}}
+function putRecords(a){localStorage.setItem("treinos",JSON.stringify(a))}
+function rememberChoices(){localStorage.setItem("ultimoDia",day.value);localStorage.setItem("ultimoMetodo",mode.value)}
+function repsFor(i){return mode.value==="resistencia"?20:(mode.value==="hipertrofia"?[12,10,8,6][i]:[6,5,4,4][i])}
+function lastWeight(name){let a=getRecords();for(let r of a.slice().reverse()){for(let x of (r.exercises||[])){if(x.name===name&&x.sets){for(let s of x.sets.slice().reverse())if(s.weight)return s.weight}}}return ""}
+function renderExercises(existing=null){
+let arr=plans[day.value],out="";
+arr.forEach(([name,n],idx)=>{
+let count=mode.value==="resistencia"?n:4, old=existing?.[idx]?.sets||[];
+out+=`<div class="exercise"><b>${name}</b><div class="muted">${count} séries</div>`;
+for(let j=0;j<count;j++){
+let plank=name==="Prancha abdominal",defaultRep=plank?[30,30,45,45][j]:repsFor(j);
+let s=old[j]||{};
+out+=`<div class="setrow"><span>Série ${j+1}</span><input aria-label="Carga série ${j+1}" type="number" min="0" step="0.5" placeholder="Carga kg" data-ex="${idx}" data-set="${j}" data-field="weight" value="${s.weight??lastWeight(name)}"><input aria-label="${plank?'Segundos':'Repetições'} série ${j+1}" type="number" min="0" placeholder="${plank?'Segundos':'Reps'}" data-ex="${idx}" data-set="${j}" data-field="reps" value="${s.reps??defaultRep}"></div>`;
+}
+out+="</div>";
+});
+document.getElementById("exercises").innerHTML=out;updateSummary();
+}
+function collect(){
+return plans[day.value].map(([name])=>({name,sets:[...document.querySelectorAll(`[data-ex="${plans[day.value].findIndex(x=>x[0]===name)}"][data-field="weight"]`)].map((el,j)=>{
+let ex=plans[day.value].findIndex(x=>x[0]===name),w=document.querySelector(`[data-ex="${ex}"][data-set="${j}"][data-field="weight"]`),r=document.querySelector(`[data-ex="${ex}"][data-set="${j}"][data-field="reps"]`);
+return {weight:w.value===""?0:Number(w.value),reps:r.value===""?0:Number(r.value)};
+})}));
+}
+function updateSummary(){
+let ex=collect(),sets=0,volume=0;ex.forEach(x=>x.sets.forEach(s=>{sets++;volume+=s.weight*s.reps}));
+document.getElementById("summary").textContent=`${ex.length} exercícios · ${sets} séries · Volume: ${volume.toLocaleString("pt-PT")} kg`;
+}
+document.getElementById("exercises").addEventListener("input",updateSummary);
+function saveWorkout(done){
+let ex=collect(),records=getRecords(),r={id:editingId||Date.now(),date:new Date().toISOString(),day:Number(day.value),mode:mode.value,duration:Number(duration.value)||0,completed:!!done,exercises:ex};
+let ix=records.findIndex(x=>x.id===editingId);if(ix>=0)records[ix]=r;else records.push(r);
+putRecords(records);editingId=null;alert(done?"Treino concluído e guardado.":"Treino guardado.");renderHistory();
+}
+function renderHistory(){
+let a=getRecords().slice().reverse();document.getElementById("records").innerHTML=a.length?a.map(r=>`<div class="record"><b>${new Date(r.date).toLocaleString("pt-PT")}</b><div class="muted">Dia ${r.day||1} · ${r.mode||"resistencia"} · ${r.completed?"Concluído":"Guardado"} · ${r.duration||0} min</div><button class="secondary" onclick="editWorkout(${r.id})">Editar</button><button class="danger" onclick="deleteWorkout(${r.id})">Apagar</button></div>`).join(""):"Ainda não há treinos guardados.";
+}
+function editWorkout(id){
+let r=getRecords().find(x=>x.id===id);if(!r)return;editingId=id;day.value=String(r.day||1);mode.value=r.mode||"resistencia";duration.value=r.duration||"";rememberChoices();renderExercises(r.exercises||[]);showTab("treino");
+}
+function deleteWorkout(id){if(confirm("Queres apagar este treino?")){putRecords(getRecords().filter(x=>x.id!==id));renderHistory()}}
+function showTab(t){["treino","historico","backup"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==t));if(t==="historico")renderHistory()}
+function startRest(){stopRest();remaining=Math.max(5,Number(restSeconds.value)||90);tick();restInterval=setInterval(tick,1000)}
+function tick(){document.getElementById("timer").textContent=`Descanso: ${remaining} s`;remaining--;if(remaining<0){stopRest();document.getElementById("timer").textContent="Descanso terminado!";if(navigator.vibrate)navigator.vibrate([250,150,250])}}
+function stopRest(){if(restInterval)clearInterval(restInterval);restInterval=null}
+function exportBackup(){let blob=new Blob([JSON.stringify(getRecords(),null,2)],{type:"application/json"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="backup-full-body-treino.json";a.click();URL.revokeObjectURL(u)}
+function importBackup(e){let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let incoming=JSON.parse(rd.result);if(!Array.isArray(incoming))throw Error();let current=getRecords(),ids=new Set(current.map(x=>x.id));incoming.forEach(x=>{if(!ids.has(x.id)){current.push(x);ids.add(x.id)}});putRecords(current);renderHistory();alert("Cópia importada.")}catch(err){alert("Ficheiro de cópia inválido.")}};rd.readAsText(f)}
+day.value=localStorage.getItem("ultimoDia")||"1";mode.value=localStorage.getItem("ultimoMetodo")||"resistencia";renderExercises();renderHistory();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
